@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markitdown-apple-ocr"
+dynamic = ["version"]
+description = 'Apple Vision OCR plugin for the "markitdown" library. macOS only.'
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "MarkItDown Contributors" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: Implementation :: CPython",
+]
+dependencies = [
+  "markitdown>=0.1.0a1",
+  "pyobjc-framework-Vision>=10.0",
+  "pyobjc-framework-Quartz>=10.0",
+]
+
+[project.urls]
+Documentation = "https://github.com/microsoft/markitdown#readme"
+Issues = "https://github.com/microsoft/markitdown/issues"
+Source = "https://github.com/microsoft/markitdown"
+
+[tool.hatch.version]
+path = "src/markitdown_apple_ocr/__about__.py"
+
+[project.entry-points."markitdown.plugin"]
+apple_ocr = "markitdown_apple_ocr"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/markitdown_apple_ocr"]
